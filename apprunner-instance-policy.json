@@ -1,0 +1,28 @@
+{
+  "Version":"2012-10-17",
+  "Statement":[
+    {
+      "Effect":"Allow",
+      "Action":[
+        "dynamodb:GetItem","dynamodb:PutItem","dynamodb:UpdateItem",
+        "dynamodb:DeleteItem","dynamodb:Query"
+      ],
+      "Resource":[
+        "arn:aws:dynamodb:us-east-1:857853656093:table/VisionBoards",
+        "arn:aws:dynamodb:us-east-1:857853656093:table/VisionBoards/index/*",
+        "arn:aws:dynamodb:us-east-1:857853656093:table/VisionBoardCards",
+        "arn:aws:dynamodb:us-east-1:857853656093:table/VisionBoardCards/index/*"
+      ]
+    },
+    {
+      "Effect":"Allow",
+      "Action":["s3:ListBucket"],
+      "Resource":"arn:aws:s3:::vision-board-private-assets"
+    },
+    {
+      "Effect":"Allow",
+      "Action":["s3:GetObject","s3:PutObject","s3:DeleteObject"],
+      "Resource":"arn:aws:s3:::vision-board-private-assets/users/*"
+    }
+  ]
+}

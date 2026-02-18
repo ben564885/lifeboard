@@ -1,0 +1,32 @@
+{
+  "ServiceName": "vision-board-api",
+  "SourceConfiguration": {
+    "AuthenticationConfiguration": {
+      "AccessRoleArn": "arn:aws:iam::857853656093:role/AppRunnerEcrAccessRole"
+    },
+    "AutoDeploymentsEnabled": true,
+    "ImageRepository": {
+      "ImageIdentifier": "857853656093.dkr.ecr.us-east-1.amazonaws.com/vision-board-api:latest",
+      "ImageRepositoryType": "ECR",
+      "ImageConfiguration": {
+        "Port": "8080",
+        "RuntimeEnvironmentVariables": {
+          "NODE_ENV": "production",
+          "AWS_REGION": "us-east-1",
+          "S3_BUCKET_NAME": "vision-board-private-assets",
+          "PRESIGNED_URL_EXPIRES_SECONDS": "900",
+          "BOARDS_TABLE_NAME": "VisionBoards",
+          "CARDS_TABLE_NAME": "VisionBoardCards",
+          "COGNITO_USER_POOL_ID": "REPLACE_ME",
+          "COGNITO_APP_CLIENT_ID": "REPLACE_ME",
+          "FRONTEND_ORIGINS": "http://localhost:5173"
+        }
+      }
+    }
+  },
+  "InstanceConfiguration": {
+    "Cpu": "1 vCPU",
+    "Memory": "2 GB",
+    "InstanceRoleArn": "arn:aws:iam::857853656093:role/AppRunnerVisionBoardInstanceRole"
+  }
+}

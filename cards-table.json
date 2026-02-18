@@ -1,0 +1,23 @@
+{
+  "TableName": "VisionBoardCards",
+  "BillingMode": "PAY_PER_REQUEST",
+  "AttributeDefinitions": [
+    {"AttributeName":"boardId","AttributeType":"S"},
+    {"AttributeName":"cardId","AttributeType":"S"},
+    {"AttributeName":"createdAt","AttributeType":"S"}
+  ],
+  "KeySchema": [
+    {"AttributeName":"boardId","KeyType":"HASH"},
+    {"AttributeName":"cardId","KeyType":"RANGE"}
+  ],
+  "GlobalSecondaryIndexes": [
+    {
+      "IndexName":"boardId-createdAt-index",
+      "KeySchema":[
+        {"AttributeName":"boardId","KeyType":"HASH"},
+        {"AttributeName":"createdAt","KeyType":"RANGE"}
+      ],
+      "Projection":{"ProjectionType":"ALL"}
+    }
+  ]
+}
